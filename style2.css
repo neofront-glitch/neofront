@@ -1,0 +1,259 @@
+@font-face {
+    font-family: "caligraf";
+    src: url(font/Calligraffitti-Regular.ttf);
+}
+
+@font-face {
+    font-family: "Popins";
+    src: url(font/Popins/Poppins-Regular.ttf);
+}
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Popins";
+    color: var(--text-color);
+}
+
+:root {
+    --primary-color: #0000ce;
+    --secondary-color: #030022;
+    --dark-blue: #002366;
+    --text-color: #e3dff7;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: var(--secondary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+/* En tete */
+header {
+    position: fixed;
+    backdrop-filter: blur(20px);
+    display: flex;
+    width: 90%;
+    height: 60px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    color: var(--text-color);
+    background: transparent;
+    z-index: 3;
+}
+
+header nav ul {
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 30px;
+    list-style: none;
+}
+
+header nav ul li a {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: color 0.4s;
+}
+
+header nav ul li a.active {
+    color: var(--primary-color);
+    position: relative;
+    left: -5px;
+    top: -5px;
+    font-size: 1.5rem;
+    transition: all 0.5s ease;
+}
+
+header nav ul li a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 3px;
+    background: var(--primary-color);
+}
+
+header nav ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-color);
+    border-radius: 5px;
+    transform-origin: right;
+    transform: scale(0);
+    transition: transform 0.4s;
+}
+
+header nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+header nav ul li a:hover::after{
+    transform-origin: left;
+    transform: scale(1);
+    background: var(--primary-color);
+}
+
+/* Burger */
+.burger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 10;
+}
+.burger span {
+    height: 3px;
+    width: 25px;
+    background: var(--text-color);
+    margin: 4px 0;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hero */
+.container {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    width: 90%;
+    height: 100vh;
+}
+.container .imgbox {
+    position: relative;
+    width: 57%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+}
+
+.container .imgbox .boximg {
+    position: relative;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--secondary-color);
+    overflow: hidden; /* ensure image doesn't escape the circle */
+    box-shadow: 5px 5px 100px var(--primary-color);
+    z-index: 1; /* place above background */
+    transition: 0.5s ease-out;
+}
+
+
+.container .imgbox img {
+    position: relative;
+    width: 110%;
+    height: 110%;
+    object-fit: cover;
+    border-radius: 30%;
+    transform: translateY(0);
+    transition: transform 0.7s ease;
+    z-index: 2; /* ensure image is visible */
+}
+
+.container div h1 { font-size: 3rem; font-weight: bold; }
+.container div h1 span { color: var(--primary-color); font-size: 3.4rem; font-family: "caligraf"; }
+.container div p { font-size: 1.5rem; }
+.container div button {
+    font-size: 1rem;
+    border-radius: 20px;
+    border: none;
+    background: var(--primary-color);
+    margin-top: 10px;
+    width: 150px;
+    height: 50px;
+    font-weight: bold;
+    transition: all 0.7s ease;
+}
+
+/* About */
+#aboutbox { width: 100%; height: 100vh; margin-top: 40px; display: flex; justify-content: center; align-items: center; }
+.boxabout { width: 90%; height: 100%; display: flex; align-items: center; gap: 20px; }
+#aboutbox .img { width: 35%; height: 90%; border-radius: 20px; box-shadow: 10px 10px 50px var(--primary-color), -10px -10px 50px var(--primary-color); }
+#aboutbox .aboutme { width: 70%; height: 90%; padding: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; }
+
+/* Projects */
+#project { width: 100%; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.projectbox { width: 90%; height: 70%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+/* Competence */
+.competence { width: 90%; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.skill-main { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; }
+.professional { display: grid; grid-template-columns: 1fr 1fr; }
+
+/* Contact */
+.contact { width: 100%; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.formulaire { width: 80%; height: 80%; display: flex; justify-content: center; align-items: center; }
+.formulaire form { width: 50%; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 20px; border-radius: 20px; box-shadow: 5px 5px 10px var(--primary-color); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .container { flex-direction: column; height: auto; text-align: center; }
+    #aboutbox { flex-direction: column; height: auto; padding: 20px 0; }
+    .boxabout { flex-direction: column; }
+    #aboutbox .img, #aboutbox .aboutme { width: 90%; height: auto; }
+    .projectbox { grid-template-columns: repeat(2, 1fr); height: auto; }
+    .skill-main { grid-template-columns: 1fr; gap: 30px; }
+    .professional { grid-template-columns: 1fr 1fr; }
+    .formulaire form { width: 80%; }
+}
+
+@media (max-width: 768px) {
+    nav {
+        position: absolute; top: 60px; right: 0; width: 200px;
+        background: var(--secondary-color);
+        flex-direction: column; align-items: center; display: none;
+        padding: 20px; border-radius: 0 0 0 20px;
+        box-shadow: -2px 5px 10px rgba(0,0,0,0.3);
+    
+    /* Hero small-screen tweaks */
+    .container .imgbox .boximg { width: 90%; height: auto; }
+    .container .imgbox img { width: 100%; height: auto; max-height: 420px; object-fit: cover; position: relative; }
+}
+    nav ul { flex-direction: column; gap: 15px; }
+    .burger { display: flex; }
+    nav.active { display: flex; }
+    .container { flex-direction: column; height: auto; margin-top: 100px; text-align: center; }
+    .container div h1 { font-size: 1.8rem; }
+    .container div p { font-size: 1rem; }
+    .projectbox { grid-template-columns: 1fr; }
+    .professional { grid-template-columns: 1fr; }
+    .formulaire form { width: 95%; }
+    .burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+}
+
+@media (max-width: 480px) {
+    header h2 { font-size: 1.2rem; }
+    .container div h1 { font-size: 1.5rem; }
+    .container div h1 span { font-size: 1.8rem; }
+    .container div p { font-size: 0.9rem; }
+    .container div button { width: 120px; height: 40px; font-size: 0.9rem; }
+    #aboutbox .aboutme p { font-size: 1rem; }
+    #project h1, .competence .main-text h1, .contact h1 { font-size: 1.5rem; }
+}
